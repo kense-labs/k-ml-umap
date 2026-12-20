@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_umap_core;
 
 import std;
 import math;

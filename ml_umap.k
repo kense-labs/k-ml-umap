@@ -2,7 +2,7 @@ namespace ml_umap;
 
 import std;
 import math;
-import .internal.core;
+import .internal.ml_umap_core;
 
 struct EmbedResult {
     ok:        bool    = false,
@@ -34,14 +34,14 @@ fn reduce_dimensions(x: const f64[:], y: const f64[:], n_neighbors: i64) -> Embe
         var rho = 1.0e30;
         for j in 0..n {
             if i != j {
-                let d = core::dist2d(x[i], y[i], x[j], y[j]);
+                let d = ml_umap_core::dist2d(x[i], y[i], x[j], y[j]);
                 if d < rho { rho = d; }
             }
         }
         let sigma = if rho > 1.0e-6 { rho } else { 1.0 };
         for j in 0..n {
             if i != j {
-                let d = core::dist2d(x[i], y[i], x[j], y[j]);
+                let d = ml_umap_core::dist2d(x[i], y[i], x[j], y[j]);
                 let ex = if d <= rho { 0.0 } else { -(d - rho) / sigma };
                 w[i * n + j] = exp(ex);
             }
@@ -68,7 +68,7 @@ fn reduce_dimensions(x: const f64[:], y: const f64[:], n_neighbors: i64) -> Embe
     var st = 0.0;
     for i in 0..n {
         for j in (i + 1)..n {
-            let dh = core::dist2d(x[i], y[i], x[j], y[j]);
+            let dh = ml_umap_core::dist2d(x[i], y[i], x[j], y[j]);
             let dl = abs(out.embedding[i] - out.embedding[j]);
             st += abs(dh - dl);
         }
