@@ -1,0 +1,8 @@
+{
+  "scope": "流形邻域亲和图与一维保序低维嵌入器，校验近邻数 n_neighbors 与尺度参数并验证邻近保序。",
+  "domain": "样本数与近邻数参数组合共 24 组状态。",
+  "mutant": [
+    "    if n < 3 || n > 12 || y.len != n || n_neighbors < 1 || n_neighbors >= n {",
+    "    if n < 3 || n > 12 || y.len != n || n_neighbors < 1 || n_neighbors > n {"
+  ]
+}
