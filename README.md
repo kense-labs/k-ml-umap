@@ -1,6 +1,6 @@
 # k-ml-umap
 
-K1695 · 流形降维 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1695 · 流形降维 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 流形邻域亲和图与一维保序低维嵌入器，校验近邻数 n_neighbors 与尺度参数并验证邻近保序。
 
@@ -11,7 +11,7 @@ K1695 · 流形降维 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_umap;`：
 
 ```sh
-k add kense-labs/k-ml-umap --version "^0.1.0"
+k add kense-labs/k-ml-umap --version "^0.1.1"
 k lock
 k audit
 ```
